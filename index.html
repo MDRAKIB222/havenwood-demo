@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Havenwood — Custom Homes, Built Around Your Life</title>
+<meta name="description" content="Havenwood builds one-of-one custom homes. Scroll the story of The Meadow House, from first light on the land to the first night home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141310; --paper:#f6f2ea; --gold:#c39a5b; --gold-soft:#e4cda3;
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);color:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:var(--gold);color:var(--ink)}
+
+/* ---------- progress + nav ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:18px clamp(20px,5vw,56px);color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.logo{font-family:var(--serif);font-size:22px;letter-spacing:.34em;font-weight:600}
+.logo span{color:var(--gold-soft)}
+.nav-cta{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff;text-decoration:none;
+  border:1px solid rgba(255,255,255,.55);background:rgba(10,10,8,.38);backdrop-filter:blur(6px);white-space:nowrap;padding:10px 18px;border-radius:999px;transition:.3s}
+.nav-cta:hover{background:#fff;color:#000}
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:12px}
+#dots a{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);transition:.3s;display:block}
+#dots a.on{background:var(--gold);transform:scale(1.5)}
+@media(max-width:640px){.hero-copy{bottom:15vh}.eyebrow{letter-spacing:.24em}h1{font-size:clamp(36px,11vw,54px)}#dots{display:none}.logo{font-size:16px;letter-spacing:.24em}.nav-cta{font-size:10px;padding:8px 13px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.hero .bg{position:absolute;inset:-12% 0;will-change:transform}
+.hero .bg img{filter:brightness(.82)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,8,.35),transparent 35%,transparent 55%,rgba(10,10,8,.78))}
+.hero-copy{position:absolute;z-index:2;left:clamp(20px,6vw,72px);right:clamp(20px,6vw,72px);bottom:11vh}
+.eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(42px,8.5vw,104px);line-height:1.02;max-width:12ch}
+h1 em{font-style:italic;color:var(--gold-soft)}
+.hero-sub{margin-top:20px;font-size:clamp(15px,2vw,18px);line-height:1.6;color:rgba(246,242,234,.88);max-width:46ch}
+.scroll-hint{position:absolute;z-index:2;bottom:26px;left:50%;transform:translateX(-50%);text-align:center;
+  font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.scroll-hint::after{content:"";display:block;width:1px;height:42px;margin:10px auto 0;
+  background:linear-gradient(180deg,var(--gold),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- chapters ---------- */
+.chapter{position:relative;height:160svh}
+.chapter .pin{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden}
+.chapter .bg{position:absolute;inset:-14% 0;will-change:transform}
+.chapter .bg img{will-change:transform}
+.chapter .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,8,.42),transparent 40%,transparent 52%,rgba(10,10,8,.82))}
+.chapter .copy{position:absolute;z-index:2;left:clamp(20px,6vw,72px);right:clamp(20px,6vw,72px);bottom:12vh;max-width:720px}
+.chapter.right .copy{left:auto;text-align:right}
+.ch-num{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold-soft);letter-spacing:.14em;margin-bottom:14px}
+.chapter h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,6.4vw,72px);line-height:1.05}
+.chapter h2 em{font-style:italic;color:var(--gold-soft)}
+.chapter p{margin-top:16px;font-size:clamp(15px,1.9vw,18px);line-height:1.65;color:rgba(246,242,234,.9);max-width:44ch}
+.chapter.right p{margin-left:auto}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}
+
+/* ---------- stats ---------- */
+.stats{background:var(--paper);color:var(--ink);padding:clamp(56px,9vw,110px) clamp(20px,6vw,72px)}
+.stats .eyebrow{color:#9a7a45}
+.stats h2{font-family:var(--serif);font-weight:300;font-size:clamp(30px,5vw,56px);line-height:1.1;max-width:18ch}
+.stats h2 em{font-style:italic;color:#9a7a45}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:36px 24px;margin-top:52px;
+  border-top:1px solid rgba(20,19,16,.14);padding-top:40px}
+.stat b{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,54px);display:block}
+.stat span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(20,19,16,.6)}
+
+/* ---------- gallery ---------- */
+.gallery{background:var(--paper);color:var(--ink);padding:0 clamp(20px,6vw,72px) clamp(56px,9vw,110px)}
+.gal-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.gal-grid figure{overflow:hidden;border-radius:14px;position:relative}
+.gal-grid img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.gal-grid figure:hover img{transform:scale(1.05)}
+.gal-grid figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font-size:12px;letter-spacing:.22em;
+  text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.g1{grid-column:1/8;aspect-ratio:16/10}.g2{grid-column:8/13;aspect-ratio:4/3.4}
+.g3{grid-column:1/6;aspect-ratio:4/3.2}.g4{grid-column:6/13;aspect-ratio:16/9.4}
+@media(max-width:700px){.g1,.g2,.g3,.g4{grid-column:1/13;aspect-ratio:16/11}}
+
+/* ---------- reserve / CTA ---------- */
+.reserve{position:relative;padding:clamp(80px,12vw,150px) clamp(20px,6vw,72px);overflow:hidden}
+.reserve .bg{position:absolute;inset:0}
+.reserve .bg img{filter:brightness(.55)}
+.reserve .inner{position:relative;z-index:2;max-width:640px}
+.reserve h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,6vw,68px);line-height:1.05}
+.reserve h2 em{font-style:italic;color:var(--gold-soft)}
+.reserve p{margin-top:18px;line-height:1.65;color:rgba(246,242,234,.9);max-width:48ch}
+.price-row{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+.chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:10px 18px;font-size:13px;letter-spacing:.06em}
+.chip b{color:var(--gold-soft)}
+form{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+form input{flex:1 1 240px;padding:16px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.4);
+  background:rgba(10,10,8,.45);color:#fff;font-family:var(--sans);font-size:15px;outline:none}
+form input::placeholder{color:rgba(255,255,255,.6)}
+form input:focus{border-color:var(--gold)}
+form button{padding:16px 30px;border-radius:999px;border:none;background:var(--gold);color:var(--ink);
+  font-family:var(--sans);font-weight:600;font-size:14px;letter-spacing:.08em;cursor:pointer;transition:.3s}
+form button:hover{background:var(--gold-soft)}
+#form-msg{margin-top:16px;font-size:14px;color:var(--gold-soft);min-height:20px}
+
+footer{padding:44px clamp(20px,6vw,72px);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,242,234,.55)}
+footer .logo{font-size:16px;color:var(--paper)}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .scroll-hint::after{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav>
+  <div class="logo">HAVEN<span>WOOD</span></div>
+  <a class="nav-cta" href="#reserve">Reserve a lot</a>
+</nav>
+<div id="dots" aria-hidden="true"></div>
+
+<!-- HERO -->
+<header class="hero" data-dot>
+  <div class="bg" data-parallax="0.18"><img src="img/hero.jpg" alt="Modern custom home with pool at golden hour" fetchpriority="high"></div>
+  <div class="hero-copy">
+    <div class="eyebrow reveal">Custom homes · Est. 2009</div>
+    <h1 class="reveal d1">A home is built <em>twice.</em> First in light, then in stone.</h1>
+    <p class="hero-sub reveal d2">Scroll the story of The Meadow House — from the first morning on empty land to the first night the lights come on.</p>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<!-- CHAPTERS -->
+<section class="chapter" data-dot id="ch1">
+  <div class="pin">
+    <div class="bg" data-parallax="0.22"><img src="img/land.jpg" alt="Sunrise over open meadow land" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <div class="ch-num reveal">Chapter 01 — The Land</div>
+      <h2 class="reveal d1">It begins with <em>empty grass</em> and a long view.</h2>
+      <p class="reveal d2">Two acres facing the sunrise. We walk it at dawn, at noon, at dusk — because a house should know what time it is.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter right" data-dot id="ch2">
+  <div class="pin">
+    <div class="bg" data-parallax="0.22"><img src="img/foundation.jpg" alt="Foundation works underway on site" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <div class="ch-num reveal">Chapter 02 — The Foundation</div>
+      <h2 class="reveal d1">Concrete, poured <em>once,</em> poured right.</h2>
+      <p class="reveal d2">Footings set below the frost line, inspected twice. Everything beautiful later stands on this unglamorous week.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" data-dot id="ch3">
+  <div class="pin">
+    <div class="bg" data-parallax="0.22"><img src="img/walls.jpg" alt="Builders raising the structure" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <div class="ch-num reveal">Chapter 03 — The Walls</div>
+      <h2 class="reveal d1">Rooms appear <em>where drawings</em> used to be.</h2>
+      <p class="reveal d2">Steel, timber and glass go up in eleven weeks. You walk the frame with us and move a doorway before it costs anything.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter right" data-dot id="ch4">
+  <div class="pin">
+    <div class="bg" data-parallax="0.22"><img src="img/roof.jpg" alt="Finished home exterior at dusk under a tree" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <div class="ch-num reveal">Chapter 04 — Closed In</div>
+      <h2 class="reveal d1">Roof on. Glass in. <em>Weather</em> stays outside.</h2>
+      <p class="reveal d2">Stone, cedar and blackened steel settle into the meadow. From the road, the house already looks like it grew there.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" data-dot id="ch5">
+  <div class="pin">
+    <div class="bg" data-parallax="0.22"><img src="img/interior.jpg" alt="Bright open living space with garden view" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <div class="ch-num reveal">Chapter 05 — The Inside</div>
+      <h2 class="reveal d1">Light does the <em>decorating</em> here.</h2>
+      <p class="reveal d2">A great room that runs straight through to the garden. Oak floors, limewashed walls, and mornings that arrive on time.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter right" data-dot id="ch6">
+  <div class="pin">
+    <div class="bg" data-parallax="0.22"><img src="img/welcome.jpg" alt="Home and pool in evening light" loading="lazy"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <div class="ch-num reveal">Chapter 06 — Welcome Home</div>
+      <h2 class="reveal d1">Lights on. <em>Keys over.</em> Dinner outside.</h2>
+      <p class="reveal d2">Fourteen months after the first walk on empty grass, the meadow has an address. Yours could be next.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="eyebrow reveal">The Meadow House · By the numbers</div>
+  <h2 class="reveal d1">Built slowly, <em>on purpose.</em></h2>
+  <div class="stat-grid">
+    <div class="stat reveal"><b data-count="14">0</b><span>Months, land to keys</span></div>
+    <div class="stat reveal d1"><b data-count="4200">0</b><span>Square feet of living space</span></div>
+    <div class="stat reveal d2"><b data-count="96">0</b><span>Windows facing the light</span></div>
+    <div class="stat reveal d2"><b data-count="10">0</b><span>Year structural warranty</span></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="gal-grid">
+    <figure class="g1 reveal"><img src="img/exterior.jpg" alt="White modern home with pool" loading="lazy"><figcaption>The south face</figcaption></figure>
+    <figure class="g2 reveal d1"><img src="img/kitchen.jpg" alt="Open living space with staircase" loading="lazy"><figcaption>The great room</figcaption></figure>
+    <figure class="g3 reveal"><img src="img/suite.jpg" alt="Calm primary suite sitting area" loading="lazy"><figcaption>The primary suite</figcaption></figure>
+    <figure class="g4 reveal d1"><img src="img/hero.jpg" alt="Pool terrace at golden hour" loading="lazy"><figcaption>The pool terrace</figcaption></figure>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section class="reserve" id="reserve" data-dot>
+  <div class="bg"><img src="img/roof.jpg" alt="" loading="lazy"></div>
+  <div class="inner">
+    <div class="eyebrow reveal">Meadowbrook Lots · Phase Two</div>
+    <h2 class="reveal d1">Hold Lot 7 <em>while you decide.</em></h2>
+    <p class="reveal d2">Six lots remain in phase two. A fully refundable hold keeps yours for 30 days while we walk the land together and sketch your house.</p>
+    <div class="price-row reveal d2">
+      <span class="chip">Lots from <b>$148,000</b></span>
+      <span class="chip">Builds from <b>$620 / sq ft</b></span>
+      <span class="chip">Hold <b>fully refundable</b></span>
+    </div>
+    <form id="reserve-form" class="reveal d2">
+      <input type="email" required placeholder="Your email address" aria-label="Email address">
+      <button type="submit">Hold my lot</button>
+    </form>
+    <div id="form-msg" role="status"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">HAVEN<span style="color:var(--gold-soft)">WOOD</span></div>
+  <div>Custom homes · Meadowbrook</div>
+  <div>Concept demo — fictional brand &amp; project</div>
+</footer>
+
+<script>
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.25 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+function revealVisible(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>{
+  const r=el.getBoundingClientRect();
+  if(r.top<innerHeight*0.92&&r.bottom>0)el.classList.add('in');});}
+addEventListener('scroll',revealVisible,{passive:true});
+addEventListener('load',revealVisible);
+requestAnimationFrame(revealVisible);
+setTimeout(revealVisible,600);
+
+// Parallax + progress (rAF, transform only)
+const layers = [...document.querySelectorAll('[data-parallax]')];
+const bar = document.getElementById('progress');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ticking = false;
+function update() {
+  ticking = false;
+  const vh = innerHeight;
+  if (!reduced) for (const el of layers) {
+    const r = el.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) continue;
+    const p = (r.top + r.height / 2 - vh / 2) / vh;      // -1 .. 1 through viewport
+    el.style.transform = `translateY(${(-p * parseFloat(el.dataset.parallax) * 100).toFixed(2)}px)`;
+    const img = el.querySelector('img');
+    if (img) img.style.transform = `scale(${(1.06 + Math.abs(p) * 0.05).toFixed(3)})`;
+  }
+  const max = document.documentElement.scrollHeight - vh;
+  bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+addEventListener('resize', update);
+update();
+
+// Chapter dots
+const dotsBox = document.getElementById('dots');
+const sections = [...document.querySelectorAll('[data-dot]')];
+sections.forEach((s, i) => {
+  const a = document.createElement('a');
+  a.href = '#' + (s.id || '');
+  if (!s.id) a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  a.setAttribute('aria-label', 'Section ' + (i + 1));
+  dotsBox.appendChild(a);
+});
+const dotEls = [...dotsBox.children];
+const dio = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) dotEls.forEach((d, i) => d.classList.toggle('on', sections[i] === e.target));
+}), { threshold: 0.45 });
+sections.forEach(s => dio.observe(s));
+
+// Animated counters
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  cio.unobserve(e.target);
+  const end = +e.target.dataset.count, t0 = performance.now(), dur = 1400;
+  (function step(t) {
+    const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+    e.target.textContent = Math.round(end * ease).toLocaleString();
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}), { threshold: 0.6 });
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+// Demo form (no backend)
+document.getElementById('reserve-form').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('form-msg').textContent =
+    'Thank you — in a live site this would reserve your lot and email a confirmation. (Demo form)';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
